@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  sarvam-transcription:
+    build: .
+    container_name: sarvam_transcribe
+    # Process management:
+    # We mount the audio inputs and outputs so they persist on the host VM
+    volumes:
+      - ./.env:/app/.env
+      - ./.sarvam_done.txt:/app/.sarvam_done.txt
+      - ./DDK Pravachane:/app/DDK Pravachane
+      - ./outputs_sarvam:/app/outputs_sarvam
+      - ./audio_inputs:/app/audio_inputs
+    # Since Demucs and Gemini cleanup are heavy, we can set memory/cpu limits if needed
+    # deploy:
+    #   resources:
+    #     limits:
+    #       memory: 8G
+    #     reservations:
+    #       memory: 4G
+    restart: "no" # or "on-failure"
